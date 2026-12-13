@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3S PIZZA — Khudian Khas, Kasur | Order &amp; Owner Portal</title>
+  <meta name="theme-color" content="#140D0A" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Noto+Nastaliq+Urdu:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-espresso: #140D0A;
+      --bg-oven: #1E130E;
+      --card-parchment: #FBF5EA;
+      --card-parchment-alt: #F4EAD7;
+      --ink-dark: #1E120B;
+      --ink-muted: #5C4738;
+      --ink-light: #F7EFE2;
+      --ink-soft: #CBBBA7;
+      --terracotta: #C84B24;
+      --terracotta-hover: #AD3B18;
+      --brass: #D89B3C;
+      --brass-bright: #EEB85A;
+      --crimson: #B42318;
+      --border-brass: rgba(216, 155, 60, 0.34);
+      --border-card: rgba(30, 18, 11, 0.14);
+      --shadow-card: 0 14px 30px rgba(0, 0, 0, 0.36);
+      --shadow-float: 0 20px 45px rgba(0, 0, 0, 0.55);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-espresso);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(200, 75, 36, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(216, 155, 60, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(200, 75, 36, 0.1), transparent 50%);
+      color: var(--ink-light);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: "Playfair Display", Georgia, serif; }
+    .font-crest { font-family: "Cinzel Decorative", "Playfair Display", Georgia, serif; }
+    .font-urdu {
+      font-family: "Noto Nastaliq Urdu", serif;
+      direction: rtl;
+      line-height: 2.05;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(20, 13, 10, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-brass);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink-light);
+    }
+
+    .brand-emblem {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 12px rgba(216, 155, 60, 0.28));
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--brass-bright);
+    }
+
+    .brand-urdu-inline {
+      font-size: 0.95rem;
+      color: #F3C677;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.03em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 15px;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-brass {
+      background: linear-gradient(135deg, var(--brass-bright), var(--brass));
+      color: #1A1009;
+      box-shadow: 0 6px 18px rgba(216, 155, 60, 0.25);
+    }
+    .btn-brass:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+    .btn-terracotta {
+      background: linear-gradient(135deg, #D9552B, var(--terracotta));
+      color: #FFFDF9;
+      box-shadow: 0 6px 18px rgba(200, 75, 36, 0.32);
+    }
+    .btn-terracotta:hover { background: var(--terracotta-hover); transform: translateY(-1px); }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25D366, #169C49);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(22, 156, 73, 0.32);
+    }
+    .btn-whatsapp:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink-light);
+      border: 1px solid var(--border-brass);
+    }
+    .btn-outline-light:hover { background: rgba(216, 155, 60, 0.14); }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--ink-dark);
+      border: 1.5px solid rgba(30, 18, 11, 0.24);
+    }
+    .btn-outline-dark:hover { background: rgba(30, 18, 11, 0.06); }
+
+    .btn-danger {
+      background: #FEE4E2;
+      color: var(--crimson);
+      border: 1px solid rgba(180, 35, 24, 0.25);
+    }
+    .btn-danger:hover { background: #FECDCA; }
+
+    .btn-sm { padding: 7px 11px; font-size: 0.8rem; border-radius: 8px; }
+
+    .cart-pill {
+      background: var(--brass-bright);
+      color: #1A1009;
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 2px;
+    }
+
+    .hero {
+      max-width: 1220px;
+      margin: 22px auto 0;
+      padding: 0 18px;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      background:
+        linear-gradient(125deg, rgba(30, 19, 14, 0.96) 0%, rgba(44, 24, 16, 0.92) 55%, rgba(200, 75, 36, 0.22) 100%);
+      border: 1px solid var(--border-brass);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-float);
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(216, 155, 60, 0.14);
+      border: 1px solid rgba(216, 155, 60, 0.4);
+      color: var(--brass-bright);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.12;
+      color: #FFFDF9;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span { color: var(--brass-bright); }
+
+    .hero-urdu-tagline {
+      font-size: 1.12rem;
+      color: #F5D28E;
+      margin-bottom: 12px;
+    }
+
+    .hero p.lead {
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+      max-width: 58ch;
+      margin-bottom: 18px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hero-highlights {
+      background: rgba(251, 245, 234, 0.06);
+      border: 1px solid rgba(216, 155, 60, 0.25);
+      border-radius: 20px;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(216, 155, 60, 0.22);
+    }
+    .highlight-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .highlight-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(216, 155, 60, 0.16);
+      border: 1px solid rgba(216, 155, 60, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .highlight-title { font-weight: 800; font-size: 0.92rem; color: #FFF8EC; }
+    .highlight-desc { font-size: 0.8rem; color: var(--ink-soft); }
+
+    .controls-wrap {
+      max-width: 1220px;
+      margin: 24px auto 0;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-top {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px 12px 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-brass);
+      background: var(--bg-oven);
+      color: var(--ink-light);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--brass-bright); box-shadow: 0 0 0 3px rgba(216, 155, 60, 0.16); }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .cat-tab {
+      white-space: nowrap;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-brass);
+      background: var(--bg-oven);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .cat-tab:hover { color: var(--ink-light); border-color: var(--brass); }
+    .cat-tab.active {
+      background: linear-gradient(135deg, var(--brass-bright), var(--brass));
+      color: #1A1009;
+      border-color: transparent;
+    }
+
+    .menu-section {
+      max-width: 1220px;
+      margin: 24px auto 48px;
+      padding: 0 18px;
+    }
+
+    .category-block { margin-bottom: 34px; }
+
+    .category-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-brass);
+      flex-wrap: wrap;
+    }
+
+    .category-title {
+      font-size: 1.5rem;
+      color: var(--brass-bright);
+    }
+
+    .category-urdu {
+      font-size: 1.05rem;
+      color: #E7BC6E;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 18px;
+    }
+
+    .dish-card {
+      background: linear-gradient(180deg, var(--card-parchment) 0%, var(--card-parchment-alt) 100%);
+      color: var(--ink-dark);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 1px solid rgba(216, 155, 60, 0.42);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    .dish-card.out-of-stock { opacity: 0.68; }
+
+    .dish-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(200, 75, 36, 0.12);
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .dish-tag.stock-out {
+      background: #FEE4E2;
+      color: var(--crimson);
+    }
+
+    .dish-name {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.25;
+    }
+
+    .dish-desc {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-top: 5px;
+    }
+
+    .size-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .size-btn {
+      border: 1px solid rgba(30, 18, 11, 0.22);
+      background: #FFFDF8;
+      color: var(--ink-dark);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .size-btn.active {
+      background: var(--ink-dark);
+      color: var(--brass-bright);
+      border-color: var(--ink-dark);
+    }
+
+    .dish-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(30, 18, 11, 0.16);
+    }
+
+    .price-label { font-size: 0.72rem; color: var(--ink-muted); font-weight: 600; }
+    .price-value { font-size: 1.15rem; font-weight: 900; color: var(--terracotta); }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 5, 4, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 450px;
+      background: var(--card-parchment);
+      color: var(--ink-dark);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .drawer-head {
+      background: var(--bg-oven);
+      color: var(--ink-light);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-brass);
+      flex-shrink: 0;
+    }
+
+    .drawer-scroll {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-body {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      background: #FFFDF9;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-parchment-alt);
+      border-radius: 8px;
+      padding: 3px 6px;
+      border: 1px solid rgba(30, 18, 11, 0.15);
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: none;
+      background: var(--ink-dark);
+      color: #FFFDF9;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .checkout-panel {
+      padding: 16px 20px 22px;
+      background: #F3E7D2;
+      border-top: 1px solid rgba(30, 18, 11, 0.16);
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .form-group label { font-size: 0.8rem; font-weight: 700; color: var(--ink-dark); }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(30, 18, 11, 0.22);
+      background: #FFFDF9;
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .pay-option {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(30, 18, 11, 0.2);
+      background: #FFFDF9;
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .pay-option:hover { border-color: var(--terracotta); }
+    .pay-option.active {
+      background: var(--ink-dark);
+      color: var(--brass-bright);
+      border-color: var(--ink-dark);
+      box-shadow: 0 4px 12px rgba(30, 18, 11, 0.18);
+    }
+
+    .pay-details-card {
+      background: #FFFDF9;
+      border: 1.5px dashed var(--terracotta);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-dark);
+    }
+
+    .pay-details-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 5, 4, 0.78);
+      backdrop-filter: blur(5px);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .owner-modal {
+      width: 100%;
+      max-width: 960px;
+      max-height: 92vh;
+      background: var(--card-parchment);
+      color: var(--ink-dark);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-float);
+      border: 2px solid var(--brass);
+    }
+
+    .owner-head {
+      background: linear-gradient(135deg, #1A100B, #2E1910);
+      color: var(--ink-light);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-brass);
+    }
+
+    .owner-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .owner-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(30, 18, 11, 0.14);
+      padding-bottom: 12px;
+    }
+
+    .owner-tab {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(30, 18, 11, 0.2);
+      background: #FFFDF9;
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .owner-tab.active {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      border-color: var(--terracotta);
+    }
+
+    .edit-item-card {
+      background: #FFFDF9;
+      border: 1px solid rgba(30, 18, 11, 0.16);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .edit-row-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .guide-box {
+      background: #FFFDF9;
+      border: 1px solid rgba(30, 18, 11, 0.16);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .guide-step {
+      padding: 10px 12px;
+      border-left: 4px solid var(--terracotta);
+      background: var(--card-parchment-alt);
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background: var(--bg-oven);
+      border-top: 1px solid var(--border-brass);
+      padding: 24px 18px;
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--ink-dark);
+      color: #FFFDF9;
+      border: 1px solid var(--brass);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      z-index: 90;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      box-shadow: var(--shadow-float);
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 860px) {
+      .hero-card { grid-template-columns: 1fr; padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-mark">
+        <svg class="brand-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="#23140D" stroke="#EEB85A" stroke-width="2.5" />
+          <circle cx="32" cy="32" r="24.5" stroke="#C84B24" stroke-width="1.5" stroke-dasharray="3 3" />
+          <path d="M32 9L50 45H14L32 9Z" fill="rgba(216,155,60,0.14)" stroke="#EEB85A" stroke-width="1.6" />
+          <circle cx="27" cy="33" r="2.2" fill="#EEB85A" />
+          <circle cx="36" cy="30" r="2.2" fill="#E05A30" />
+          <circle cx="32" cy="39" r="2.2" fill="#EEB85A" />
+          <text x="32" y="25" text-anchor="middle" fill="#FFF8EC" font-family="Cinzel Decorative, Georgia, serif" font-size="11" font-weight="900">3S</text>
+        </svg>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-name font-crest">3S PIZZA</span>
+            <span class="brand-urdu-inline font-urdu">تھری ایس پیزا</span>
+          </div>
+          <div class="brand-sub">Khudian Khas, Kasur • Fresh Baked &amp; Direct WhatsApp Order</div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline-light" id="openOwnerBtn">🔐 Malik Panel</button>
+        <button type="button" class="btn btn-brass" id="openCartBtn">
+          🛒 Order Bag <span class="cart-pill" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-card">
+      <div>
+        <div class="hero-badge">🍕 KHUDIAN KHAS • KASUR • COD &amp; ONLINE PAYMENT</div>
+        <h1 class="font-display">Hot Stone-Baked Flavor at <span>3S PIZZA</span></h1>
+        <div class="hero-urdu-tagline font-urdu">کھڈیاں خاص قصور میں تازہ، لذیذ پیزا، برگرز اور اسپیشل ڈیلز — کیش آن ڈلیوری یا آن لائن ادائیگی کے ساتھ</div>
+        <p class="lead">
+          Select your favorite pizza size (Small, Medium, Large, XL), burgers, fries, or deals, choose Cash on Delivery, JazzCash, Easypaisa, or Bank Transfer, and send your order directly to WhatsApp at <strong id="heroWaDisplay" style="color:#EEB85A;">0321-5589426</strong>.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#menuSection" class="btn btn-terracotta">🍕 Explore Full Menu</a>
+          <a id="heroDirectWaLink" href="https://wa.me/923215589426?text=Assalam-o-Alaikum%203S%20PIZZA%20Khudian%20Khas%2C%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener" class="btn btn-whatsapp">
+            💬 WhatsApp: <span id="heroWaBtnNum">0321-5589426</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-highlights">
+        <div class="highlight-item">
+          <div class="highlight-icon">🔥</div>
+          <div>
+            <div class="highlight-title">4 Pizza Sizes (S / M / L / XL)</div>
+            <div class="highlight-desc">Transparent PKR rates for Small, Medium, Large &amp; Extra Large pizzas.</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">💳</div>
+          <div>
+            <div class="highlight-title">COD, JazzCash, Easypaisa &amp; Bank</div>
+            <div class="highlight-desc">Pay cash at doorstep or transfer digitally before WhatsApp confirmation.</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">🛠️</div>
+          <div>
+            <div class="highlight-title">Owner Rate, Payment &amp; PIN Control</div>
+            <div class="highlight-desc">Malik can edit item names, PKR rates, payment accounts &amp; PIN anytime.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls-wrap">
+    <div class="controls-top">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="searchInput" placeholder="Search pizza, burger, shawarma, fries, deal..." aria-label="Search menu items" />
+      </div>
+      <div style="font-size:0.84rem; color:var(--ink-soft);">
+        Order Line: <strong id="liveWaLabel" style="color:var(--brass-bright);">0321-5589426</strong>
+      </div>
+    </div>
+
+    <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Menu Categories">
+      <button type="button" class="cat-tab active" data-cat="All">All Menu (22)</button>
+      <button type="button" class="cat-tab" data-cat="Special Pizzas">Special Pizzas</button>
+      <button type="button" class="cat-tab" data-cat="Classic Pizzas">Classic Pizzas</button>
+      <button type="button" class="cat-tab" data-cat="Burgers & Shawarma">Burgers &amp; Shawarma</button>
+      <button type="button" class="cat-tab" data-cat="Fries & Sides">Fries &amp; Sides</button>
+      <button type="button" class="cat-tab" data-cat="Deals & Drinks">Deals &amp; Drinks</button>
+    </div>
+  </div>
+
+  <main class="menu-section" id="menuSection">
+    <div id="menuContainer">
+      <div class="category-block" data-category="Special Pizzas">
+        <div class="category-header">
+          <h2 class="category-title font-display">Special Pizzas</h2>
+          <span class="category-urdu font-urdu">اسپیشل پیزا</span>
+        </div>
+        <div class="menu-grid">
+          <article class="dish-card" data-id="sp-1">
+            <div>
+              <span class="dish-tag">Chef Signature</span>
+              <h3 class="dish-name">3S Special Pizza</h3>
+              <p class="dish-desc">Loaded house special with chicken tikka, fajita chunks, olives, capsicum &amp; extra cheese.</p>
+              <div class="size-pills">
+                <button type="button" class="size-btn active" data-size="Small" data-price="650">Small • Rs. 650</button>
+                <button type="button" class="size-btn" data-size="Medium" data-price="1150">Medium • Rs. 1,150</button>
+                <button type="button" class="size-btn" data-size="Large" data-price="1650">Large • Rs. 1,650</button>
+                <button type="button" class="size-btn" data-size="XL" data-price="2250">XL • Rs. 2,250</button>
+              </div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Selected (Small)</div><div class="price-value">Rs. 650</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="sp-2">
+            <div>
+              <span class="dish-tag">Stuffed Crust</span>
+              <h3 class="dish-name">Crown Crust Pizza</h3>
+              <p class="dish-desc">Golden crown crust filled with creamy cheese &amp; seekh kabab bites with spicy center.</p>
+              <div class="size-pills">
+                <button type="button" class="size-btn active" data-size="Small" data-price="700">Small • Rs. 700</button>
+                <button type="button" class="size-btn" data-size="Medium" data-price="1250">Medium • Rs. 1,250</button>
+                <button type="button" class="size-btn" data-size="Large" data-price="1750">Large • Rs. 1,750</button>
+                <button type="button" class="size-btn" data-size="XL" data-price="2350">XL • Rs. 2,350</button>
+              </div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Selected (Small)</div><div class="price-value">Rs. 700</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="sp-3">
+            <div>
+              <span class="dish-tag">Creamy Favorite</span>
+              <h3 class="dish-name">Malai Boti Pizza</h3>
+              <p class="dish-desc">Tender marinated malai boti cubes, white sauce drizzle, onions &amp; melted mozzarella.</p>
+              <div class="size-pills">
+                <button type="button" class="size-btn active" data-size="Small" data-price="680">Small • Rs. 680</button>
+                <button type="button" class="size-btn" data-size="Medium" data-price="1200">Medium • Rs. 1,200</button>
+                <button type="button" class="size-btn" data-size="Large" data-price="1700">Large • Rs. 1,700</button>
+                <button type="button" class="size-btn" data-size="XL" data-price="2300">XL • Rs. 2,300</button>
+              </div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Selected (Small)</div><div class="price-value">Rs. 680</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="sp-4">
+            <div>
+              <span class="dish-tag">Savory Crust</span>
+              <h3 class="dish-name">Kabab Crust Pizza</h3>
+              <p class="dish-desc">Flavorful spiced chicken kabab crust border with smoky tikka &amp; bell peppers.</p>
+              <div class="size-pills">
+                <button type="button" class="size-btn active" data-size="Small" data-price="690">Small • Rs. 690</button>
+                <button type="button" class="size-btn" data-size="Medium" data-price="1220">Medium • Rs. 1,220</button>
+                <button type="button" class="size-btn" data-size="Large" data-price="1720">Large • Rs. 1,720</button>
+                <button type="button" class="size-btn" data-size="XL" data-price="2320">XL • Rs. 2,320</button>
+              </div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Selected (Small)</div><div class="price-value">Rs. 690</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="sp-5">
+            <div>
+              <span class="dish-tag">Spicy Desi Kick</span>
+              <h3 class="dish-name">Bihari Kabab Pizza</h3>
+              <p class="dish-desc">Zesty Bihari spiced chicken chunks, green chilies, sweetcorn &amp; rich cheese layer.</p>
+              <div class="size-pills">
+                <button type="button" class="size-btn active" data-size="Small" data-price="670">Small • Rs. 670</button>
+                <button type="button" class="size-btn" data-size="Medium" data-price="1180">Medium • Rs. 1,180</button>
+                <button type="button" class="size-btn" data-size="Large" data-price="1680">Large • Rs. 1,680</button>
+                <button type="button" class="size-btn" data-size="XL" data-price="2280">XL • Rs. 2,280</button>
+              </div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Selected (Small)</div><div class="price-value">Rs. 670</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="category-block" data-category="Classic Pizzas">
+        <div class="category-header">
+          <h2 class="category-title font-display">Classic Pizzas</h2>
+          <span class="category-urdu font-urdu">کلاسک پیزا</span>
+        </div>
+        <div class="menu-grid">
+          <article class="dish-card" data-id="cl-1">
+            <div>
+              <span class="dish-tag">Classic</span>
+              <h3 class="dish-name">Chicken Tikka Pizza</h3>
+              <p class="dish-desc">Traditional roasted chicken tikka chunks, onions &amp; mozzarella cheese.</p>
+              <div class="size-pills">
+                <button type="button" class="size-btn active" data-size="Small" data-price="550">Small • Rs. 550</button>
+                <button type="button" class="size-btn" data-size="Medium" data-price="980">Medium • Rs. 980</button>
+                <button type="button" class="size-btn" data-size="Large" data-price="1420">Large • Rs. 1,420</button>
+                <button type="button" class="size-btn" data-size="XL" data-price="1950">XL • Rs. 1,950</button>
+              </div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Selected (Small)</div><div class="price-value">Rs. 550</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="cl-2">
+            <div>
+              <span class="dish-tag">Classic</span>
+              <h3 class="dish-name">Chicken Fajita Pizza</h3>
+              <p class="dish-desc">Fajita spiced chicken strips with colorful capsicum &amp; onions.</p>
+              <div class="size-pills">
+                <button type="button" class="size-btn active" data-size="Small" data-price="560">Small • Rs. 560</button>
+                <button type="button" class="size-btn" data-size="Medium" data-price="1000">Medium • Rs. 1,000</button>
+                <button type="button" class="size-btn" data-size="Large" data-price="1450">Large • Rs. 1,450</button>
+                <button type="button" class="size-btn" data-size="XL" data-price="1980">XL • Rs. 1,980</button>
+              </div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Selected (Small)</div><div class="price-value">Rs. 560</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="cl-3">
+            <div>
+              <span class="dish-tag">Loaded</span>
+              <h3 class="dish-name">Chicken Supreme Pizza</h3>
+              <p class="dish-desc">Chicken tikka, olives, mushrooms, sweetcorn &amp; extra cheese topping.</p>
+              <div class="size-pills">
+                <button type="button" class="size-btn active" data-size="Small" data-price="600">Small • Rs. 600</button>
+                <button type="button" class="size-btn" data-size="Medium" data-price="1080">Medium • Rs. 1,080</button>
+                <button type="button" class="size-btn" data-size="Large" data-price="1550">Large • Rs. 1,550</button>
+                <button type="button" class="size-btn" data-size="XL" data-price="2100">XL • Rs. 2,100</button>
+              </div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Selected (Small)</div><div class="price-value">Rs. 600</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="cl-4">
+            <div>
+              <span class="dish-tag">Cheese Pull</span>
+              <h3 class="dish-name">Cheese Lover Pizza</h3>
+              <p class="dish-desc">Double blend of mozzarella &amp; cheddar cheese over herb pizza sauce.</p>
+              <div class="size-pills">
+                <button type="button" class="size-btn active" data-size="Small" data-price="520">Small • Rs. 520</button>
+                <button type="button" class="size-btn" data-size="Medium" data-price="920">Medium • Rs. 920</button>
+                <button type="button" class="size-btn" data-size="Large" data-price="1350">Large • Rs. 1,350</button>
+                <button type="button" class="size-btn" data-size="XL" data-price="1850">XL • Rs. 1,850</button>
+              </div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Selected (Small)</div><div class="price-value">Rs. 520</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="cl-5">
+            <div>
+              <span class="dish-tag">Garden Fresh</span>
+              <h3 class="dish-name">Veggie Garden Pizza</h3>
+              <p class="dish-desc">Fresh tomatoes, capsicum, onions, sweetcorn, olives &amp; melted cheese.</p>
+              <div class="size-pills">
+                <button type="button" class="size-btn active" data-size="Small" data-price="490">Small • Rs. 490</button>
+                <button type="button" class="size-btn" data-size="Medium" data-price="880">Medium • Rs. 880</button>
+                <button type="button" class="size-btn" data-size="Large" data-price="1280">Large • Rs. 1,280</button>
+                <button type="button" class="size-btn" data-size="XL" data-price="1750">XL • Rs. 1,750</button>
+              </div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Selected (Small)</div><div class="price-value">Rs. 490</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="category-block" data-category="Burgers & Shawarma">
+        <div class="category-header">
+          <h2 class="category-title font-display">Burgers &amp; Shawarma</h2>
+          <span class="category-urdu font-urdu">برگرز اور شوارما</span>
+        </div>
+        <div class="menu-grid">
+          <article class="dish-card" data-id="bs-1">
+            <div>
+              <span class="dish-tag">Crispy Crunch</span>
+              <h3 class="dish-name">3S Zinger Burger</h3>
+              <p class="dish-desc">Crispy golden chicken fillet, fresh lettuce, mayo &amp; toasted sesame bun.</p>
+              <div class="size-pills"><button type="button" class="size-btn active" data-size="Regular" data-price="420">Regular • Rs. 420</button></div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Price</div><div class="price-value">Rs. 420</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="bs-2">
+            <div>
+              <span class="dish-tag">Melted Cheese</span>
+              <h3 class="dish-name">Zinger Cheese Burger</h3>
+              <p class="dish-desc">Crispy zinger fillet layered with cheddar cheese slice &amp; signature sauce.</p>
+              <div class="size-pills"><button type="button" class="size-btn active" data-size="Regular" data-price="480">Regular • Rs. 480</button></div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Price</div><div class="price-value">Rs. 480</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="bs-3">
+            <div>
+              <span class="dish-tag">Tower</span>
+              <h3 class="dish-name">Double Patty Burger</h3>
+              <p class="dish-desc">Double crispy chicken fillets, cheese, iceberg lettuce &amp; garlic dip.</p>
+              <div class="size-pills"><button type="button" class="size-btn active" data-size="Regular" data-price="640">Regular • Rs. 640</button></div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Price</div><div class="price-value">Rs. 640</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="bs-4">
+            <div>
+              <span class="dish-tag">Street Favorite</span>
+              <h3 class="dish-name">Chicken Shawarma</h3>
+              <p class="dish-desc">Soft pita wrap packed with spiced chicken chunks, salad &amp; garlic sauce.</p>
+              <div class="size-pills"><button type="button" class="size-btn active" data-size="Regular" data-price="280">Regular • Rs. 280</button></div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Price</div><div class="price-value">Rs. 280</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="bs-5">
+            <div>
+              <span class="dish-tag">Oven Baked</span>
+              <h3 class="dish-name">Cheese Baked Shawarma</h3>
+              <p class="dish-desc">Loaded chicken shawarma topped with mozzarella cheese &amp; baked golden.</p>
+              <div class="size-pills"><button type="button" class="size-btn active" data-size="Regular" data-price="360">Regular • Rs. 360</button></div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Price</div><div class="price-value">Rs. 360</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="category-block" data-category="Fries & Sides">
+        <div class="category-header">
+          <h2 class="category-title font-display">Fries &amp; Sides</h2>
+          <span class="category-urdu font-urdu">فرائز اور سائیڈز</span>
+        </div>
+        <div class="menu-grid">
+          <article class="dish-card" data-id="fs-1">
+            <div>
+              <span class="dish-tag">Crispy</span>
+              <h3 class="dish-name">Masala French Fries</h3>
+              <p class="dish-desc">Golden crispy potato fries tossed with chat masala &amp; herbs.</p>
+              <div class="size-pills"><button type="button" class="size-btn active" data-size="Standard" data-price="250">Standard • Rs. 250</button></div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Price</div><div class="price-value">Rs. 250</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="fs-2">
+            <div>
+              <span class="dish-tag">Cheesy</span>
+              <h3 class="dish-name">Loaded Cheese Fries</h3>
+              <p class="dish-desc">Crispy fries topped with warm cheese sauce, jalapenos &amp; chicken bits.</p>
+              <div class="size-pills"><button type="button" class="size-btn active" data-size="Standard" data-price="450">Standard • Rs. 450</button></div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Price</div><div class="price-value">Rs. 450</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="fs-3">
+            <div>
+              <span class="dish-tag">6 Pieces</span>
+              <h3 class="dish-name">Chicken Nuggets (6 Pcs)</h3>
+              <p class="dish-desc">Tender golden chicken nuggets served with ketchup or dip.</p>
+              <div class="size-pills"><button type="button" class="size-btn active" data-size="6 Pcs" data-price="390">6 Pcs • Rs. 390</button></div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Price</div><div class="price-value">Rs. 390</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="category-block" data-category="Deals & Drinks">
+        <div class="category-header">
+          <h2 class="category-title font-display">Deals &amp; Drinks</h2>
+          <span class="category-urdu font-urdu">اسپیشل ڈیلز اور ڈرنکس</span>
+        </div>
+        <div class="menu-grid">
+          <article class="dish-card" data-id="dl-1">
+            <div>
+              <span class="dish-tag">Value Combo</span>
+              <h3 class="dish-name">3S Solo Deal</h3>
+              <p class="dish-desc">1 Small Pizza + 1 Regular Drink.</p>
+              <div class="size-pills"><button type="button" class="size-btn active" data-size="Deal" data-price="690">Deal • Rs. 690</button></div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Price</div><div class="price-value">Rs. 690</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="dl-2">
+            <div>
+              <span class="dish-tag">Family Feast</span>
+              <h3 class="dish-name">3S Family Deal</h3>
+              <p class="dish-desc">1 Large Pizza + Masala Fries + 1.5L Cold Drink.</p>
+              <div class="size-pills"><button type="button" class="size-btn active" data-size="Deal" data-price="1990">Deal • Rs. 1,990</button></div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Price</div><div class="price-value">Rs. 1,990</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="dl-3">
+            <div>
+              <span class="dish-tag">Chilled</span>
+              <h3 class="dish-name">Cold Drink (Regular)</h3>
+              <p class="dish-desc">Chilled soft drink bottle/can to pair with your meal.</p>
+              <div class="size-pills"><button type="button" class="size-btn active" data-size="Regular" data-price="100">Regular • Rs. 100</button></div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Price</div><div class="price-value">Rs. 100</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="dl-4">
+            <div>
+              <span class="dish-tag">Family Bottle</span>
+              <h3 class="dish-name">Cold Drink (1.5 Litre)</h3>
+              <p class="dish-desc">Large chilled 1.5L bottle for family &amp; group dining.</p>
+              <div class="size-pills"><button type="button" class="size-btn active" data-size="1.5L" data-price="220">1.5L • Rs. 220</button></div>
+            </div>
+            <div class="dish-bottom">
+              <div><div class="price-label">Price</div><div class="price-value">Rs. 220</div></div>
+              <button type="button" class="btn btn-terracotta btn-sm add-cart-btn">+ Add</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--brass-bright);">3S PIZZA</strong> — Khudian Khas, District Kasur
+        <div style="font-size:0.78rem; margin-top:3px;">Direct WhatsApp Orders: <span id="footerWaNum">0321-5589426</span> • Cash on Delivery &amp; Online Payment</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline-light btn-sm" id="footerOwnerBtn">🔐 Owner / Malik Login</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true">
+    <aside class="cart-drawer" role="dialog" aria-label="Your Order Bag">
+      <div class="drawer-head">
+        <div>
+          <h2 class="font-display" style="font-size:1.25rem; color:var(--brass-bright);">Your Order Bag</h2>
+          <div style="font-size:0.76rem; color:var(--ink-soft);">3S PIZZA • Khudian Khas</div>
+        </div>
+        <button type="button" class="btn btn-outline-light btn-sm" id="closeCartBtn">✕ Close</button>
+      </div>
+
+      <div class="drawer-scroll">
+        <div class="drawer-body" id="cartItemsList"></div>
+
+        <div class="checkout-panel">
+          <div class="form-group">
+            <label for="custName">Customer Name (نام)</label>
+            <input type="text" id="custName" placeholder="e.g. Ali Raza" />
+          </div>
+          <div class="form-group">
+            <label for="custPhone">Customer Mobile (فون نمبر)</label>
+            <input type="tel" id="custPhone" placeholder="03XX-XXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label for="custAddress">Khudian Khas Address / Landmark (پتہ)</label>
+            <textarea id="custAddress" rows="2" placeholder="Street, Mohallah, or landmark in Khudian Khas..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Payment Method (ادائیگی کا طریقہ)</label>
+            <div class="payment-grid" id="paymentMethodGrid">
+              <button type="button" class="pay-option active" data-pay="Cash on Delivery">💵 Cash on Delivery</button>
+              <button type="button" class="pay-option" data-pay="JazzCash">📱 JazzCash</button>
+              <button type="button" class="pay-option" data-pay="Easypaisa">📲 Easypaisa</button>
+              <button type="button" class="pay-option" data-pay="Bank Transfer">🏦 Bank Transfer</button>
+            </div>
+          </div>
+
+          <div class="pay-details-card" id="payDetailsBox" style="display:none;">
+            <div style="font-weight:800; color:var(--terracotta);" id="payDetailsTitle">JazzCash Account Details</div>
+            <div class="pay-details-row">
+              <span id="payDetailsText" style="font-weight:700;">0321-5589426 (3S PIZZA)</span>
+              <button type="button" class="btn btn-outline-dark btn-sm" id="copyPayAcctBtn">📋 Copy</button>
+            </div>
+            <div style="font-size:0.74rem; color:var(--ink-muted); margin-top:5px;">
+              Transfer total bill and attach screenshot in WhatsApp chat after sending order.
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0 12px; font-weight:800; font-size:1.05rem;">
+            <span>Total Amount:</span>
+            <span id="cartTotalText" style="color:var(--terracotta); font-size:1.2rem;">Rs. 0</span>
+          </div>
+
+          <button type="button" class="btn btn-whatsapp" id="sendWhatsAppOrderBtn" style="width:100%; padding:13px;">
+            💬 Order on WhatsApp (<span id="checkoutWaNum">0321-5589426</span>)
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="ownerBackdrop" aria-hidden="true">
+    <div class="owner-modal" role="dialog" aria-label="Malik Owner Dashboard">
+      <div class="owner-head">
+        <div>
+          <h2 class="font-display" style="font-size:1.3rem; color:var(--brass-bright);">Malik Panel — 3S PIZZA</h2>
+          <div style="font-size:0.76rem; color:var(--ink-soft);">Manage Item Names, PKR Rates, Payment Accounts, WhatsApp &amp; PIN</div>
+        </div>
+        <button type="button" class="btn btn-outline-light btn-sm" id="closeOwnerBtn">✕ Close</button>
+      </div>
+
+      <div class="owner-body" id="ownerBody">
+        <div id="ownerLockView" style="max-width:380px; margin:24px auto; text-align:center;">
+          <div style="font-size:2.2rem; margin-bottom:8px;">🔐</div>
+          <h3 class="font-display" style="font-size:1.4rem; margin-bottom:6px;">Malik PIN Login</h3>
+          <p style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:16px;">
+            Enter your owner PIN to update menu names, rates, payment accounts, WhatsApp number, or PIN. (Default PIN: <strong>1234</strong>)
+          </p>
+          <div class="form-group" style="text-align:left;">
+            <label for="ownerPinInput">Owner PIN Code</label>
+            <input type="password" id="ownerPinInput" maxlength="12" placeholder="Enter PIN (default: 1234)" />
+          </div>
+          <button type="button" class="btn btn-terracotta" id="unlockOwnerBtn" style="width:100%; margin-top:6px;">Unlock Malik Panel</button>
+        </div>
+
+        <div id="ownerDashboardView" style="display:none;">
+          <div class="owner-tabs">
+            <button type="button" class="owner-tab active" data-otab="editMenu">✏️ Edit Name &amp; Rates</button>
+            <button type="button" class="owner-tab" data-otab="addItem">➕ Add New Item</button>
+            <button type="button" class="owner-tab" data-otab="settings">💳 Payment, WhatsApp &amp; PIN</button>
+            <button type="button" class="owner-tab" data-otab="guide">📖 Tarika (Guide)</button>
+          </div>
+
+          <div id="otab-editMenu">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <p style="font-size:0.86rem; color:var(--ink-muted);">Change any item name, description, stock status, or PKR rate below and click <strong>Save Item</strong>.</p>
+              <button type="button" class="btn btn-danger btn-sm" id="resetDefaultMenuBtn">🔄 Reset Default Menu</button>
+            </div>
+            <div id="ownerItemsEditor"></div>
+          </div>
+
+          <div id="otab-addItem" style="display:none;">
+            <h3 class="font-display" style="font-size:1.25rem; margin-bottom:12px;">Add New Menu Item</h3>
+            <div class="edit-row-grid">
+              <div class="form-group">
+                <label for="newItemCat">Category</label>
+                <select id="newItemCat">
+                  <option value="Special Pizzas">Special Pizzas</option>
+                  <option value="Classic Pizzas">Classic Pizzas</option>
+                  <option value="Burgers & Shawarma">Burgers &amp; Shawarma</option>
+                  <option value="Fries & Sides">Fries &amp; Sides</option>
+                  <option value="Deals & Drinks">Deals &amp; Drinks</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="newItemTag">Badge / Tag</label>
+                <input type="text" id="newItemTag" placeholder="e.g. New / Hot" />
+              </div>
+              <div class="form-group">
+                <label for="newItemName">Item Name (آئٹم کا نام)</label>
+                <input type="text" id="newItemName" placeholder="e.g. Fajita Stuffed Pizza" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="newItemDesc">Description</label>
+              <input type="text" id="newItemDesc" placeholder="Short description of ingredients..." />
+            </div>
+            <div class="edit-row-grid">
+              <div class="form-group"><label for="newL1">Option 1 Label</label><input type="text" id="newL1" value="Small" /></div>
+              <div class="form-group"><label for="newP1">Option 1 Rate (Rs.)</label><input type="number" id="newP1" placeholder="600" /></div>
+              <div class="form-group"><label for="newL2">Option 2 Label (Optional)</label><input type="text" id="newL2" placeholder="Medium" /></div>
+              <div class="form-group"><label for="newP2">Option 2 Rate (Rs.)</label><input type="number" id="newP2" placeholder="1100" /></div>
+            </div>
+            <div class="edit-row-grid">
+              <div class="form-group"><label for="newL3">Option 3 Label (Optional)</label><input type="text" id="newL3" placeholder="Large" /></div>
+              <div class="form-group"><label for="newP3">Option 3 Rate (Rs.)</label><input type="number" id="newP3" placeholder="1550" /></div>
+              <div class="form-group"><label for="newL4">Option 4 Label (Optional)</label><input type="text" id="newL4" placeholder="XL" /></div>
+              <div class="form-group"><label for="newP4">Option 4 Rate (Rs.)</label><input type="number" id="newP4" placeholder="2100" /></div>
+            </div>
+            <button type="button" class="btn btn-terracotta" id="createMenuItemBtn">+ Add Item to Menu</button>
+          </div>
+
+          <div id="otab-settings" style="display:none;">
+            <div class="guide-box">
+              <h3 class="font-display" style="font-size:1.2rem; margin-bottom:10px;">WhatsApp Order Number</h3>
+              <div class="form-group">
+                <label for="ownerWaInput">Shop WhatsApp Number (03XXXXXXXXX or 923XXXXXXXXX)</label>
+                <input type="text" id="ownerWaInput" placeholder="03215589426" />
+              </div>
+              <button type="button" class="btn btn-whatsapp" id="saveWaBtn">💾 Save WhatsApp Number</button>
+            </div>
+
+            <div class="guide-box">
+              <h3 class="font-display" style="font-size:1.2rem; margin-bottom:10px;">Payment Account Numbers (JazzCash / Easypaisa / Bank)</h3>
+              <p style="font-size:0.82rem; color:var(--ink-muted); margin-bottom:10px;">
+                These details are shown to customers when they select an online payment option in the Order Bag.
+              </p>
+              <div class="edit-row-grid">
+                <div class="form-group">
+                  <label for="ownerJazzInput">JazzCash Number &amp; Title</label>
+                  <input type="text" id="ownerJazzInput" placeholder="0321-5589426 (3S PIZZA)" />
+                </div>
+                <div class="form-group">
+                  <label for="ownerEasyInput">Easypaisa Number &amp; Title</label>
+                  <input type="text" id="ownerEasyInput" placeholder="0321-5589426 (3S PIZZA)" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="ownerBankInput">Bank Name, Account / IBAN &amp; Title</label>
+                <input type="text" id="ownerBankInput" placeholder="Meezan / UBL — A/C: XXXXXXXXXXXX (3S PIZZA)" />
+              </div>
+              <button type="button" class="btn btn-terracotta" id="savePayAccountsBtn">💳 Save Payment Details</button>
+            </div>
+
+            <div class="guide-box">
+              <h3 class="font-display" style="font-size:1.2rem; margin-bottom:10px;">Change Malik PIN Code</h3>
+              <div class="edit-row-grid">
+                <div class="form-group">
+                  <label for="currentPinChange">Current PIN</label>
+                  <input type="password" id="currentPinChange" placeholder="Current PIN" />
+                </div>
+                <div class="form-group">
+                  <label for="newPinChange">New PIN Code</label>
+                  <input type="password" id="newPinChange" placeholder="New PIN (e.g. 4321)" />
+                </div>
+                <div class="form-group">
+                  <label for="confirmPinChange">Confirm New PIN</label>
+                  <input type="password" id="confirmPinChange" placeholder="Repeat New PIN" />
+                </div>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+                <button type="button" class="btn btn-brass" id="saveNewPinBtn">🔑 Update PIN Code</button>
+                <button type="button" class="btn btn-outline-dark" id="resetDefaultPinBtn">Reset PIN to 1234</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="otab-guide" style="display:none;">
+            <div class="guide-box">
+              <h3 class="font-display" style="font-size:1.25rem; margin-bottom:10px;">Rate, Item Name, Payment &amp; PIN Change Karne Ka Tarika</h3>
+              <p class="font-urdu" style="margin-bottom:14px; color:var(--terracotta); font-weight:700;">
+                مالک پینل سے آئٹم کا نام، ریٹ، ادائیگی اکاؤنٹ، واٹس ایپ نمبر اور پن کوڈ تبدیل کرنے کا آسان طریقہ:
+              </p>
+
+              <div class="guide-step">
+                <strong>1. Malik Panel Kholna:</strong> Top ya footer mein <strong>Malik Panel</strong> par click karein aur apna PIN enter karein (default PIN <strong>1234</strong> hai).
+              </div>
+              <div class="guide-step">
+                <strong>2. Item Name aur Rate Badalna:</strong> <strong>Edit Name &amp; Rates</strong> tab mein kisi bhi pizza, burger, deal ya drink ka naam, tafseel ya size rates (Rs.) likhein aur <strong>Save Item</strong> dabalein.
+              </div>
+              <div class="guide-step">
+                <strong>3. Payment Accounts, WhatsApp &amp; PIN:</strong> <strong>Payment, WhatsApp &amp; PIN</strong> tab mein apna JazzCash, Easypaisa, Bank account, WhatsApp number ya naya PIN save karein.
+              </div>
+              <div class="guide-step">
+                <strong>4. Customer Payment &amp; Order:</strong> Customer Order Bag mein Cash on Delivery, JazzCash, Easypaisa ya Bank Transfer chunta hai aur poora bill aap ke WhatsApp par aa jata hai.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        MENU: "s3_pizza_kk_menu_v1",
+        WA: "s3_pizza_kk_wa_v1",
+        PIN: "s3_pizza_kk_pin_v1",
+        CART: "s3_pizza_kk_cart_v1",
+        PAY: "s3_pizza_kk_pay_v1"
+      };
+
+      const DEFAULT_WA = "03215589426";
+      const DEFAULT_PIN = "1234";
+      const DEFAULT_PAY_ACCOUNTS = {
+        jazzcash: "0321-5589426 (3S PIZZA)",
+        easypaisa: "0321-5589426 (3S PIZZA)",
+        bank: "Bank Account / IBAN — Contact 0321-5589426 (3S PIZZA)"
+      };
+
+      const DEFAULT_MENU = [
+        { id: "sp-1", category: "Special Pizzas", tag: "Chef Signature", name: "3S Special Pizza", desc: "Loaded house special with chicken tikka, fajita chunks, olives, capsicum & extra cheese.", inStock: true, options: [{ label: "Small", price: 650 }, { label: "Medium", price: 1150 }, { label: "Large", price: 1650 }, { label: "XL", price: 2250 }] },
+        { id: "sp-2", category: "Special Pizzas", tag: "Stuffed Crust", name: "Crown Crust Pizza", desc: "Golden crown crust filled with creamy cheese & seekh kabab bites with spicy center.", inStock: true, options: [{ label: "Small", price: 700 }, { label: "Medium", price: 1250 }, { label: "Large", price: 1750 }, { label: "XL", price: 2350 }] },
+        { id: "sp-3", category: "Special Pizzas", tag: "Creamy Favorite", name: "Malai Boti Pizza", desc: "Tender marinated malai boti cubes, white sauce drizzle, onions & melted mozzarella.", inStock: true, options: [{ label: "Small", price: 680 }, { label: "Medium", price: 1200 }, { label: "Large", price: 1700 }, { label: "XL", price: 2300 }] },
+        { id: "sp-4", category: "Special Pizzas", tag: "Savory Crust", name: "Kabab Crust Pizza", desc: "Flavorful spiced chicken kabab crust border with smoky tikka & bell peppers.", inStock: true, options: [{ label: "Small", price: 690 }, { label: "Medium", price: 1220 }, { label: "Large", price: 1720 }, { label: "XL", price: 2320 }] },
+        { id: "sp-5", category: "Special Pizzas", tag: "Spicy Desi Kick", name: "Bihari Kabab Pizza", desc: "Zesty Bihari spiced chicken chunks, green chilies, sweetcorn & rich cheese layer.", inStock: true, options: [{ label: "Small", price: 670 }, { label: "Medium", price: 1180 }, { label: "Large", price: 1680 }, { label: "XL", price: 2280 }] },
+        { id: "cl-1", category: "Classic Pizzas", tag: "Classic", name: "Chicken Tikka Pizza", desc: "Traditional roasted chicken tikka chunks, onions & mozzarella cheese.", inStock: true, options: [{ label: "Small", price: 550 }, { label: "Medium", price: 980 }, { label: "Large", price: 1420 }, { label: "XL", price: 1950 }] },
+        { id: "cl-2", category: "Classic Pizzas", tag: "Classic", name: "Chicken Fajita Pizza", desc: "Fajita spiced chicken strips with colorful capsicum & onions.", inStock: true, options: [{ label: "Small", price: 560 }, { label: "Medium", price: 1000 }, { label: "Large", price: 1450 }, { label: "XL", price: 1980 }] },
+        { id: "cl-3", category: "Classic Pizzas", tag: "Loaded", name: "Chicken Supreme Pizza", desc: "Chicken tikka, olives, mushrooms, sweetcorn & extra cheese topping.", inStock: true, options: [{ label: "Small", price: 600 }, { label: "Medium", price: 1080 }, { label: "Large", price: 1550 }, { label: "XL", price: 2100 }] },
+        { id: "cl-4", category: "Classic Pizzas", tag: "Cheese Pull", name: "Cheese Lover Pizza", desc: "Double blend of mozzarella & cheddar cheese over herb pizza sauce.", inStock: true, options: [{ label: "Small", price: 520 }, { label: "Medium", price: 920 }, { label: "Large", price: 1350 }, { label: "XL", price: 1850 }] },
+        { id: "cl-5", category: "Classic Pizzas", tag: "Garden Fresh", name: "Veggie Garden Pizza", desc: "Fresh tomatoes, capsicum, onions, sweetcorn, olives & melted cheese.", inStock: true, options: [{ label: "Small", price: 490 }, { label: "Medium", price: 880 }, { label: "Large", price: 1280 }, { label: "XL", price: 1750 }] },
+        { id: "bs-1", category: "Burgers & Shawarma", tag: "Crispy Crunch", name: "3S Zinger Burger", desc: "Crispy golden chicken fillet, fresh lettuce, mayo & toasted sesame bun.", inStock: true, options: [{ label: "Regular", price: 420 }] },
+        { id: "bs-2", category: "Burgers & Shawarma", tag: "Melted Cheese", name: "Zinger Cheese Burger", desc: "Crispy zinger fillet layered with cheddar cheese slice & signature sauce.", inStock: true, options: [{ label: "Regular", price: 480 }] },
+        { id: "bs-3", category: "Burgers & Shawarma", tag: "Tower", name: "Double Patty Burger", desc: "Double crispy chicken fillets, cheese, iceberg lettuce & garlic dip.", inStock: true, options: [{ label: "Regular", price: 640 }] },
+        { id: "bs-4", category: "Burgers & Shawarma", tag: "Street Favorite", name: "Chicken Shawarma", desc: "Soft pita wrap packed with spiced chicken chunks, salad & garlic sauce.", inStock: true, options: [{ label: "Regular", price: 280 }] },
+        { id: "bs-5", category: "Burgers & Shawarma", tag: "Oven Baked", name: "Cheese Baked Shawarma", desc: "Loaded chicken shawarma topped with mozzarella cheese & baked golden.", inStock: true, options: [{ label: "Regular", price: 360 }] },
+        { id: "fs-1", category: "Fries & Sides", tag: "Crispy", name: "Masala French Fries", desc: "Golden crispy potato fries tossed with chat masala & herbs.", inStock: true, options: [{ label: "Standard", price: 250 }] },
+        { id: "fs-2", category: "Fries & Sides", tag: "Cheesy", name: "Loaded Cheese Fries", desc: "Crispy fries topped with warm cheese sauce, jalapenos & chicken bits.", inStock: true, options: [{ label: "Standard", price: 450 }] },
+        { id: "fs-3", category: "Fries & Sides", tag: "6 Pieces", name: "Chicken Nuggets (6 Pcs)", desc: "Tender golden chicken nuggets served with ketchup or dip.", inStock: true, options: [{ label: "6 Pcs", price: 390 }] },
+        { id: "dl-1", category: "Deals & Drinks", tag: "Value Combo", name: "3S Solo Deal", desc: "1 Small Pizza + 1 Regular Drink.", inStock: true, options: [{ label: "Deal", price: 690 }] },
+        { id: "dl-2", category: "Deals & Drinks", tag: "Family Feast", name: "3S Family Deal", desc: "1 Large Pizza + Masala Fries + 1.5L Cold Drink.", inStock: true, options: [{ label: "Deal", price: 1990 }] },
+        { id: "dl-3", category: "Deals & Drinks", tag: "Chilled", name: "Cold Drink (Regular)", desc: "Chilled soft drink bottle/can to pair with your meal.", inStock: true, options: [{ label: "Regular", price: 100 }] },
+        { id: "dl-4", category: "Deals & Drinks", tag: "Family Bottle", name: "Cold Drink (1.5 Litre)", desc: "Large chilled 1.5L bottle for family & group dining.", inStock: true, options: [{ label: "1.5L", price: 220 }] }
+      ];
+
+      function safeRead(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed ?? fallback;
+        } catch (_err) {
+          return fallback;
+        }
+      }
+
+      function safeWrite(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (_err) {}
+      }
+
+      function normalizeWaDigits(raw) {
+        const digits = String(raw || DEFAULT_WA).replace(/\D/g, "");
+        if (digits.startsWith("92") && digits.length >= 12) return digits;
+        if (digits.startsWith("0") && digits.length >= 11) return "92" + digits.slice(1);
+        if (digits.length === 10 && digits.startsWith("3")) return "92" + digits;
+        return "923215589426";
+      }
+
+      function formatDisplayPhone(raw) {
+        const d = normalizeWaDigits(raw);
+        if (d.startsWith("92") && d.length === 12) {
+          return "0" + d.slice(2, 5) + "-" + d.slice(5);
+        }
+        return raw || DEFAULT_WA;
+      }
+
+      function formatPkr(num) {
+        const n = Number(num) || 0;
+        return "Rs. " + n.toLocaleString("en-PK");
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      let menuData = safeRead(STORAGE_KEYS.MENU, DEFAULT_MENU);
+      if (!Array.isArray(menuData) || menuData.length === 0) {
+        menuData = JSON.parse(JSON.stringify(DEFAULT_MENU));
+      }
+
+      let waNumber = safeRead(STORAGE_KEYS.WA, DEFAULT_WA);
+      let ownerPin = String(safeRead(STORAGE_KEYS.PIN, DEFAULT_PIN));
+      let payAccounts = Object.assign({}, DEFAULT_PAY_ACCOUNTS, safeRead(STORAGE_KEYS.PAY, DEFAULT_PAY_ACCOUNTS));
+      let cart = safeRead(STORAGE_KEYS.CART, []);
+      if (!Array.isArray(cart)) cart = [];
+
+      let selectedPayment = "Cash on Delivery";
+      let activeCategory = "All";
+      let searchQuery = "";
+      let ownerUnlocked = false;
+      const selectedSizeIndex = {};
+
+      function showToast(msg) {
+        const box = document.getElementById("toastBox");
+        box.textContent = msg;
+        box.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => box.classList.remove("show"), 2600);
+      }
+
+      function syncWaUi() {
+        const disp = formatDisplayPhone(waNumber);
+        const intlDigits = normalizeWaDigits(waNumber);
+        document.getElementById("heroWaDisplay").textContent = disp;
+        document.getElementById("heroWaBtnNum").textContent = disp;
+        document.getElementById("liveWaLabel").textContent = disp;
+        document.getElementById("footerWaNum").textContent = disp;
+        document.getElementById("checkoutWaNum").textContent = disp;
+        document.getElementById("heroDirectWaLink").href =
+          "https://wa.me/" + intlDigits + "?text=" + encodeURIComponent("Assalam-o-Alaikum 3S PIZZA Khudian Khas, I want to place an order.");
+
+        const waInput = document.getElementById("ownerWaInput");
+        if (waInput && document.activeElement !== waInput) waInput.value = waNumber;
+        const jInp = document.getElementById("ownerJazzInput");
+        if (jInp && document.activeElement !== jInp) jInp.value = payAccounts.jazzcash || "";
+        const eInp = document.getElementById("ownerEasyInput");
+        if (eInp && document.activeElement !== eInp) eInp.value = payAccounts.easypaisa || "";
+        const bInp = document.getElementById("ownerBankInput");
+        if (bInp && document.activeElement !== bInp) bInp.value = payAccounts.bank || "";
+      }
+
+      function syncPaymentUi() {
+        document.querySelectorAll(".pay-option").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-pay") === selectedPayment);
+        });
+
+        const box = document.getElementById("payDetailsBox");
+        const titleEl = document.getElementById("payDetailsTitle");
+        const textEl = document.getElementById("payDetailsText");
+
+        if (selectedPayment === "Cash on Delivery") {
+          box.style.display = "none";
+        } else if (selectedPayment === "JazzCash") {
+          box.style.display = "block";
+          titleEl.textContent = "JazzCash Account Details";
+          textEl.textContent = payAccounts.jazzcash || DEFAULT_PAY_ACCOUNTS.jazzcash;
+        } else if (selectedPayment === "Easypaisa") {
+          box.style.display = "block";
+          titleEl.textContent = "Easypaisa Account Details";
+          textEl.textContent = payAccounts.easypaisa || DEFAULT_PAY_ACCOUNTS.easypaisa;
+        } else if (selectedPayment === "Bank Transfer") {
+          box.style.display = "block";
+          titleEl.textContent = "Bank Transfer Details";
+          textEl.textContent = payAccounts.bank || DEFAULT_PAY_ACCOUNTS.bank;
+        }
+      }
+
+      function renderMenu() {
+        const container = document.getElementById("menuContainer");
+        const categories = ["Special Pizzas", "Classic Pizzas", "Burgers & Shawarma", "Fries & Sides", "Deals & Drinks"];
+        const urduMap = {
+          "Special Pizzas": "اسپیشل پیزا",
+          "Classic Pizzas": "کلاسک پیزا",
+          "Burgers & Shawarma": "برگرز اور شوارما",
+          "Fries & Sides": "فرائز اور سائیڈز",
+          "Deals & Drinks": "اسپیشل ڈیلز اور ڈرنکس"
+        };
+
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = menuData.filter((item) => {
+          const catMatch = activeCategory === "All" || item.category === activeCategory;
+          if (!catMatch) return false;
+          if (!q) return true;
+          return (
+            item.name.toLowerCase().includes(q) ||
+            item.desc.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q) ||
+            (item.tag || "").toLowerCase().includes(q)
+          );
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div style="text-align:center; padding:42px 16px; background:var(--bg-oven); border:1px solid var(--border-brass); border-radius:18px; color:var(--ink-soft);">
+            No matching menu item found. Try another keyword or switch category.
+          </div>`;
+          return;
+        }
+
+        const htmlParts = [];
+        for (const cat of categories) {
+          const items = filtered.filter((i) => i.category === cat);
+          if (items.length === 0) continue;
+
+          const cardsHtml = items.map((item) => {
+            const opts = Array.isArray(item.options) && item.options.length ? item.options : [{ label: "Regular", price: 500 }];
+            const idx = Math.min(selectedSizeIndex[item.id] || 0, opts.length - 1);
+            const activeOpt = opts[idx];
+            const isOut = item.inStock === false;
+
+            const pillsHtml = opts.map((opt, i) => {
+              const activeCls = i === idx ? "active" : "";
+              return `<button type="button" class="size-btn ${activeCls}" data-item-id="${escapeHtml(item.id)}" data-opt-idx="${i}">${escapeHtml(opt.label)} • ${formatPkr(opt.price)}</button>`;
+            }).join("");
+
+            return `
+              <article class="dish-card ${isOut ? "out-of-stock" : ""}" data-id="${escapeHtml(item.id)}">
+                <div>
+                  <span class="dish-tag ${isOut ? "stock-out" : ""}">${isOut ? "Sold Out" : escapeHtml(item.tag || cat)}</span>
+                  <h3 class="dish-name">${escapeHtml(item.name)}</h3>
+                  <p class="dish-desc">${escapeHtml(item.desc)}</p>
+                  <div class="size-pills">${pillsHtml}</div>
+                </div>
+                <div class="dish-bottom">
+                  <div>
+                    <div class="price-label">Selected (${escapeHtml(activeOpt.label)})</div>
+                    <div class="price-value">${formatPkr(activeOpt.price)}</div>
+                  </div>
+                  <button type="button" class="btn btn-terracotta btn-sm add-cart-btn" data-add-id="${escapeHtml(item.id)}" ${isOut ? "disabled" : ""}>
+                    ${isOut ? "Unavailable" : "+ Add"}
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join("");
+
+          htmlParts.push(`
+            <div class="category-block" data-category="${escapeHtml(cat)}">
+              <div class="category-header">
+                <h2 class="category-title font-display">${escapeHtml(cat)}</h2>
+                <span class="category-urdu font-urdu">${urduMap[cat] || ""}</span>
+              </div>
+              <div class="menu-grid">${cardsHtml}</div>
+            </div>
+          `);
+        }
+
+        container.innerHTML = htmlParts.join("");
+      }
+
+      function saveCart() {
+        safeWrite(STORAGE_KEYS.CART, cart);
+        updateCartUi();
+      }
+
+      function updateCartUi() {
+        const count = cart.reduce((acc, row) => acc + row.qty, 0);
+        const total = cart.reduce((acc, row) => acc + row.price * row.qty, 0);
+        document.getElementById("cartCountBadge").textContent = String(count);
+        document.getElementById("cartTotalText").textContent = formatPkr(total);
+
+        const listEl = document.getElementById("cartItemsList");
+        if (cart.length === 0) {
+          listEl.innerHTML = `<div style="text-align:center; padding:30px 12px; color:var(--ink-muted);">
+            Your order bag is empty.<br/>Tap <strong>+ Add</strong> on any pizza, burger, fries, or deal.
+          </div>`;
+          return;
+        }
+
+        listEl.innerHTML = cart.map((row, idx) => `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:800; font-size:0.95rem;">${escapeHtml(row.name)}</div>
+              <div style="font-size:0.78rem; color:var(--ink-muted);">${escapeHtml(row.size)} • ${formatPkr(row.price)} each</div>
+              <div style="font-weight:800; font-size:0.86rem; color:var(--terracotta); margin-top:2px;">Subtotal: ${formatPkr(row.price * row.qty)}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <div class="qty-box">
+                <button type="button" class="qty-btn" data-qty-idx="${idx}" data-delta="-1">−</button>
+                <span style="font-weight:800; min-width:18px; text-align:center; font-size:0.85rem;">${row.qty}</span>
+                <button type="button" class="qty-btn" data-qty-idx="${idx}" data-delta="1">+</button>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" data-remove-idx="${idx}" title="Remove">✕</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function addToCart(itemId) {
+        const item = menuData.find((m) => m.id === itemId);
+        if (!item || item.inStock === false) return;
+        const opts = item.options && item.options.length ? item.options : [{ label: "Regular", price: 500 }];
+        const idx = Math.min(selectedSizeIndex[itemId] || 0, opts.length - 1);
+        const chosen = opts[idx];
+
+        const existing = cart.find((c) => c.id === item.id && c.size === chosen.label);
+        if (existing) {
+          existing.qty += 1;
+          existing.price = Number(chosen.price) || existing.price;
+          existing.name = item.name;
+        } else {
+          cart.push({
+            id: item.id,
+            name: item.name,
+            size: chosen.label,
+            price: Number(chosen.price) || 0,
+            qty: 1
+          });
+        }
+        saveCart();
+        showToast(item.name + " (" + chosen.label + ") added to bag");
+      }
+
+      function sendWhatsAppOrder() {
+        if (cart.length === 0) {
+          showToast("Please add at least one item first.");
+          return;
+        }
+        const name = document.getElementById("custName").value.trim() || "Customer";
+        const phone = document.getElementById("custPhone").value.trim() || "Not provided";
+        const address = document.getElementById("custAddress").value.trim() || "Khudian Khas";
+
+        const lines = [
+          "*NEW ORDER — 3S PIZZA (Khudian Khas)*",
+          "--------------------------------",
+          "*Customer:* " + name,
+          "*Phone:* " + phone,
+          "*Address:* " + address,
+          "*Payment Method:* " + selectedPayment,
+          "--------------------------------",
+          "*Items:*"
+        ];
+
+        let total = 0;
+        cart.forEach((row, i) => {
+          const sub = row.price * row.qty;
+          total += sub;
+          lines.push((i + 1) + ". " + row.name + " [" + row.size + "] x" + row.qty + " = Rs. " + sub.toLocaleString("en-PK"));
+        });
+
+        lines.push("--------------------------------");
+        lines.push("*Grand Total: Rs. " + total.toLocaleString("en-PK") + "*");
+        if (selectedPayment !== "Cash on Delivery") {
+          lines.push("_(Online Payment — I will share payment screenshot here)_");
+        }
+
+        const url = "https://wa.me/" + normalizeWaDigits(waNumber) + "?text=" + encodeURIComponent(lines.join("\n"));
+        window.open(url, "_blank", "noopener");
+      }
+
+      function openOwnerModal() {
+        document.getElementById("ownerBackdrop").classList.add("open");
+        document.getElementById("ownerBackdrop").setAttribute("aria-hidden", "false");
+        if (ownerUnlocked) {
+          document.getElementById("ownerLockView").style.display = "none";
+          document.getElementById("ownerDashboardView").style.display = "block";
+          renderOwnerEditor();
+        } else {
+          document.getElementById("ownerLockView").style.display = "block";
+          document.getElementById("ownerDashboardView").style.display = "none";
+          document.getElementById("ownerPinInput").value = "";
+          setTimeout(() => document.getElementById("ownerPinInput").focus(), 60);
+        }
+      }
+
+      function closeOwnerModal() {
+        document.getElementById("ownerBackdrop").classList.remove("open");
+        document.getElementById("ownerBackdrop").setAttribute("aria-hidden", "true");
+      }
+
+      function renderOwnerEditor() {
+        const wrap = document.getElementById("ownerItemsEditor");
+        wrap.innerHTML = menuData.map((item) => {
+          const optsHtml = item.options.map((opt, oIdx) => `
+            <div class="form-group">
+              <label>${escapeHtml(opt.label)} Rate (Rs.)</label>
+              <input type="number" class="opt-price-input" data-item-id="${escapeHtml(item.id)}" data-opt-idx="${oIdx}" value="${Number(opt.price) || 0}" min="0" />
+            </div>
+          `).join("");
+
+          return `
+            <div class="edit-item-card" data-edit-card="${escapeHtml(item.id)}">
+              <div class="edit-row-grid">
+                <div class="form-group">
+                  <label>Item Name (آئٹم کا نام)</label>
+                  <input type="text" class="edit-name-input" value="${escapeHtml(item.name)}" />
+                </div>
+                <div class="form-group">
+                  <label>Category</label>
+                  <input type="text" value="${escapeHtml(item.category)}" disabled />
+                </div>
+                <div class="form-group">
+                  <label>Availability</label>
+                  <select class="edit-stock-select">
+                    <option value="true" ${item.inStock !== false ? "selected" : ""}>In Stock (Available)</option>
+                    <option value="false" ${item.inStock === false ? "selected" : ""}>Sold Out</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Description</label>
+                <input type="text" class="edit-desc-input" value="${escapeHtml(item.desc)}" />
+              </div>
+              <div class="edit-row-grid">${optsHtml}</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-terracotta btn-sm save-single-item-btn" data-save-id="${escapeHtml(item.id)}">💾 Save Item</button>
+                <button type="button" class="btn btn-danger btn-sm delete-single-item-btn" data-del-id="${escapeHtml(item.id)}">🗑 Delete</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderMenu();
+      });
+
+      document.getElementById("categoryTabs").addEventListener("click", (e) => {
+        const tab = e.target.closest(".cat-tab");
+        if (!tab) return;
+        document.querySelectorAll(".cat-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeCategory = tab.getAttribute("data-cat") || "All";
+        renderMenu();
+      });
+
+      document.getElementById("menuContainer").addEventListener("click", (e) => {
+        const sizeBtn = e.target.closest(".size-btn");
+        if (sizeBtn) {
+          const itemId = sizeBtn.getAttribute("data-item-id");
+          const optIdx = Number(sizeBtn.getAttribute("data-opt-idx")) || 0;
+          selectedSizeIndex[itemId] = optIdx;
+          renderMenu();
+          return;
+        }
+        const addBtn = e.target.closest(".add-cart-btn");
+        if (addBtn) {
+          const addId = addBtn.getAttribute("data-add-id");
+          addToCart(addId);
+        }
+      });
+
+      const cartBackdrop = document.getElementById("cartBackdrop");
+      document.getElementById("openCartBtn").addEventListener("click", () => {
+        updateCartUi();
+        syncPaymentUi();
+        cartBackdrop.classList.add("open");
+        cartBackdrop.setAttribute("aria-hidden", "false");
+      });
+      document.getElementById("closeCartBtn").addEventListener("click", () => {
+        cartBackdrop.classList.remove("open");
+        cartBackdrop.setAttribute("aria-hidden", "true");
+      });
+      cartBackdrop.addEventListener("click", (e) => {
+        if (e.target === cartBackdrop) cartBackdrop.classList.remove("open");
+      });
+
+      document.getElementById("paymentMethodGrid").addEventListener("click", (e) => {
+        const opt = e.target.closest(".pay-option");
+        if (!opt) return;
+        selectedPayment = opt.getAttribute("data-pay") || "Cash on Delivery";
+        syncPaymentUi();
+      });
+
+      document.getElementById("copyPayAcctBtn").addEventListener("click", () => {
+        const txt = document.getElementById("payDetailsText").textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast("Account details copied!")).catch(() => showToast(txt));
+        } else {
+          showToast(txt);
+        }
+      });
+
+      document.getElementById("cartItemsList").addEventListener("click", (e) => {
+        const qtyBtn = e.target.closest(".qty-btn");
+        if (qtyBtn) {
+          const idx = Number(qtyBtn.getAttribute("data-qty-idx"));
+          const delta = Number(qtyBtn.getAttribute("data-delta"));
+          if (cart[idx]) {
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            saveCart();
+          }
+          return;
+        }
+        const remBtn = e.target.closest("[data-remove-idx]");
+        if (remBtn) {
+          const idx = Number(remBtn.getAttribute("data-remove-idx"));
+          cart.splice(idx, 1);
+          saveCart();
+        }
+      });
+
+      document.getElementById("sendWhatsAppOrderBtn").addEventListener("click", sendWhatsAppOrder);
+
+      document.getElementById("openOwnerBtn").addEventListener("click", openOwnerModal);
+      document.getElementById("footerOwnerBtn").addEventListener("click", openOwnerModal);
+      document.getElementById("closeOwnerBtn").addEventListener("click", closeOwnerModal);
+      document.getElementById("ownerBackdrop").addEventListener("click", (e) => {
+        if (e.target === document.getElementById("ownerBackdrop")) closeOwnerModal();
+      });
+
+      document.getElementById("unlockOwnerBtn").addEventListener("click", () => {
+        const entered = document.getElementById("ownerPinInput").value.trim();
+        if (entered === String(ownerPin)) {
+          ownerUnlocked = true;
+          document.getElementById("ownerLockView").style.display = "none";
+          document.getElementById("ownerDashboardView").style.display = "block";
+          renderOwnerEditor();
+          showToast("Malik Panel unlocked");
+        } else {
+          showToast("Incorrect PIN. Default PIN is 1234.");
+        }
+      });
+
+      document.querySelector(".owner-tabs").addEventListener("click", (e) => {
+        const tab = e.target.closest(".owner-tab");
+        if (!tab) return;
+        const target = tab.getAttribute("data-otab");
+        document.querySelectorAll(".owner-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        ["editMenu", "addItem", "settings", "guide"].forEach((name) => {
+          document.getElementById("otab-" + name).style.display = name === target ? "block" : "none";
+        });
+      });
+
+      document.getElementById("ownerItemsEditor").addEventListener("click", (e) => {
+        const saveBtn = e.target.closest(".save-single-item-btn");
+        if (saveBtn) {
+          const id = saveBtn.getAttribute("data-save-id");
+          const card = document.querySelector(`[data-edit-card="${id}"]`);
+          const targetItem = menuData.find((m) => m.id === id);
+          if (!card || !targetItem) return;
+
+          const newName = card.querySelector(".edit-name-input").value.trim();
+          const newDesc = card.querySelector(".edit-desc-input").value.trim();
+          const newStock = card.querySelector(".edit-stock-select").value === "true";
+
+          if (!newName) {
+            showToast("Item name cannot be empty.");
+            return;
+          }
+
+          targetItem.name = newName;
+          targetItem.desc = newDesc;
+          targetItem.inStock = newStock;
+
+          card.querySelectorAll(".opt-price-input").forEach((inp) => {
+            const oIdx = Number(inp.getAttribute("data-opt-idx"));
+            if (targetItem.options[oIdx]) {
+              targetItem.options[oIdx].price = Math.max(0, Number(inp.value) || 0);
+            }
+          });
+
+          safeWrite(STORAGE_KEYS.MENU, menuData);
+          renderMenu();
+          showToast(targetItem.name + " updated!");
+          return;
+        }
+
+        const delBtn = e.target.closest(".delete-single-item-btn");
+        if (delBtn) {
+          const id = delBtn.getAttribute("data-del-id");
+          menuData = menuData.filter((m) => m.id !== id);
+          safeWrite(STORAGE_KEYS.MENU, menuData);
+          renderOwnerEditor();
+          renderMenu();
+          showToast("Menu item removed.");
+        }
+      });
+
+      document.getElementById("resetDefaultMenuBtn").addEventListener("click", () => {
+        menuData = JSON.parse(JSON.stringify(DEFAULT_MENU));
+        safeWrite(STORAGE_KEYS.MENU, menuData);
+        renderOwnerEditor();
+        renderMenu();
+        showToast("Default 22-item menu restored.");
+      });
+
+      document.getElementById("createMenuItemBtn").addEventListener("click", () => {
+        const cat = document.getElementById("newItemCat").value;
+        const tag = document.getElementById("newItemTag").value.trim() || "Special";
+        const name = document.getElementById("newItemName").value.trim();
+        const desc = document.getElementById("newItemDesc").value.trim() || "Freshly prepared at 3S PIZZA Khudian Khas.";
+
+        if (!name) {
+          showToast("Please enter an item name.");
+          return;
+        }
+
+        const rawPairs = [
+          [document.getElementById("newL1").value.trim(), Number(document.getElementById("newP1").value)],
+          [document.getElementById("newL2").value.trim(), Number(document.getElementById("newP2").value)],
+          [document.getElementById("newL3").value.trim(), Number(document.getElementById("newP3").value)],
+          [document.getElementById("newL4").value.trim(), Number(document.getElementById("newP4").value)]
+        ];
+
+        const options = rawPairs
+          .filter(([lbl, pr]) => lbl && !Number.isNaN(pr) && pr > 0)
+          .map(([label, price]) => ({ label, price }));
+
+        if (options.length === 0) {
+          options.push({ label: "Regular", price: 500 });
+        }
+
+        menuData.unshift({
+          id: "custom-" + Date.now(),
+          category: cat,
+          tag,
+          name,
+          desc,
+          inStock: true,
+          options
+        });
+
+        safeWrite(STORAGE_KEYS.MENU, menuData);
+        document.getElementById("newItemName").value = "";
+        document.getElementById("newItemDesc").value = "";
+        renderOwnerEditor();
+        renderMenu();
+        showToast(name + " added to " + cat);
+      });
+
+      document.getElementById("saveWaBtn").addEventListener("click", () => {
+        const val = document.getElementById("ownerWaInput").value.trim();
+        const digits = val.replace(/\D/g, "");
+        if (digits.length < 10) {
+          showToast("Enter a valid mobile number like 03215589426.");
+          return;
+        }
+        waNumber = val;
+        safeWrite(STORAGE_KEYS.WA, waNumber);
+        syncWaUi();
+        showToast("WhatsApp order number updated to " + formatDisplayPhone(waNumber));
+      });
+
+      document.getElementById("savePayAccountsBtn").addEventListener("click", () => {
+        payAccounts = {
+          jazzcash: document.getElementById("ownerJazzInput").value.trim() || DEFAULT_PAY_ACCOUNTS.jazzcash,
+          easypaisa: document.getElementById("ownerEasyInput").value.trim() || DEFAULT_PAY_ACCOUNTS.easypaisa,
+          bank: document.getElementById("ownerBankInput").value.trim() || DEFAULT_PAY_ACCOUNTS.bank
+        };
+        safeWrite(STORAGE_KEYS.PAY, payAccounts);
+        syncPaymentUi();
+        showToast("Payment account details saved!");
+      });
+
+      document.getElementById("saveNewPinBtn").addEventListener("click", () => {
+        const cur = document.getElementById("currentPinChange").value.trim();
+        const nextPin = document.getElementById("newPinChange").value.trim();
+        const conf = document.getElementById("confirmPinChange").value.trim();
+
+        if (cur !== String(ownerPin)) {
+          showToast("Current PIN is incorrect.");
+          return;
+        }
+        if (nextPin.length < 4) {
+          showToast("New PIN must be at least 4 characters.");
+          return;
+        }
+        if (nextPin !== conf) {
+          showToast("New PIN and confirmation do not match.");
+          return;
+        }
+
+        ownerPin = nextPin;
+        safeWrite(STORAGE_KEYS.PIN, ownerPin);
+        document.getElementById("currentPinChange").value = "";
+        document.getElementById("newPinChange").value = "";
+        document.getElementById("confirmPinChange").value = "";
+        showToast("Owner PIN updated successfully!");
+      });
+
+      document.getElementById("resetDefaultPinBtn").addEventListener("click", () => {
+        ownerPin = DEFAULT_PIN;
+        safeWrite(STORAGE_KEYS.PIN, ownerPin);
+        showToast("Owner PIN reset to 1234.");
+      });
+
+      syncWaUi();
+      syncPaymentUi();
+      renderMenu();
+      updateCartUi();
+    })();
+  </script>
+</body>
+</html>
